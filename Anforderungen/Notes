@@ -1,0 +1,52 @@
+Desktop (>1024px) Fenster 38% breit
+Tablet (<1024px) Fenster 100%% breit
+Handy (<540px) Fenster 100% breit
+
+Events < heute grauer Hintergrund
+Events >= heute weißer Hintergrund
+
+hellgraue linie zwischen den wochen fehlt
+leerzeile zwischen die Events fehlt
+Datum_lang in schwarz, fett darstellen
+Überschrift keine Unterstreichung, in FEF Blau
+User keine Unterstreichung, in FEF Blau 
+Beginn rechtsbündig anordnen
+freiePlaetze  rechtsbündig anordnen	
+
+
+Größe Eventlogo
+aktuelle Schriftgrößen und Ausrichtung für
+Kalenderwoche
+Datum_lang 
+Überschrift
+Ort
+Beginn
+User
+freiePlaetze
+
+Eventlogo: 100px (>1024px), 80px (<1024px), 60px (<540px)
+- Kalenderwoche (week-separator): aktuell Browser-Standard (~16px), links; soll dünne hellgraue Linie + Text normal
+- Datum_lang (day-header): aktuell Standard (~16px), links; soll fett, Größe = Überschrift
+- Überschrift (event-title): aktuell Standard Link (~16px), links; soll gleiche Größe wie Datum_lang
+- Ort: Standard (~16[text](Notes)px), links
+- Beginn: Standard (~16px), derzeit links; soll rechtsbündig
+- User: Standard (~16px), links
+- freiePlaetze: Standard (~16px), derzeit links; soll rechtsbündig
+
+Layout-Vorgaben umgesetzt:
+Zeile 1: .week-separator fett, links.
+Zeile 2: .day-header fett, links.
+Zeile 3: .event-line1 mit Überschrift (links, Umbruch) und Beginn (rechts, schwarz, normal).
+Zeilen 4/5: .event-content als Flex-Reihe, Logo links, daneben .event-line2 (Ort) und .event-line3 (User/Plätze).
+Zeile 5: .event-plaetze rechtsbündig.
+Zeile 6: .event-separator als Leerzeile (ohne Linie).
+
+Aktuelle vertikale Abstände stammen aus:
+
+.week-separator: margin (oben 20/24px, unten 10/8px) + padding-top
+.day-header: margin (oben 8/12px, unten 4px)
+.event-item: padding (oben 8px, unten 4px)
+.event-line1: margin-bottom: 8px
+.event-line2: margin-bottom: 4px
+Standard line-height (14px) erzeugt Grundabstand innerhalb der Zeilen
+Wenn alles enger sein soll, diese margin-/padding-Werte reduzieren oder vereinheitlichen.

@@ -1,0 +1,138 @@
+Erstelle Webseite für Tabelle ff_termine_week in 
+
+in HTML, CSS und php
+einfacher, kompakter, übersichtlicher Code mit ausführlicher Kommentierung
+unklare Anforderungen nach eignem Ermessen ergänzen, aber einzel auflisten und kommentieren
+
+resposive Design für Desktop, Tablet und Handy
+Eventtabelle mit Infinite Scroll
+
+Standardschrift: Apple Standardschrift, schwarz
+FEF-Schrift	"Berlin Sans FB", sans-serif
+FEF-Grün #65da58ff;	rgba(101, 218, 88, 1); /* FEF-Grün */
+FEF-Blau #0071c1ff; 	rgba(0, 113, 193, 1);	/* FEF-Blau */
+hellgrau #EEEEEE
+allg. Randabstand:	5px
+Zeit = ClientZeit
+Local Code = Cient0
+
+Responsive Spezifikation:
+Desktop (>1024px): Eventlogo 100x100px, Schrift 12pt
+Tablet (<1024px): Eventlogo 80x80px, Schrift 11pt
+Handy (<540px): Eventlogo 60x60px, Schrift 10pt
+
+Eventlogo:
+Darstellung als Quadrat mit abgerundeten Ecken
+Name entsprechend ff_termine_week.Kategorie
+Endung .jpg oder png
+URL https://www.freizeitevents-franken.de/test/Logos
+Fallback: erster Buchstabe der Kategorie, FEF-Schrift in FEF-Blau, Hintergrund FEF-Grün, Randlinie in FEF-Blau
+
+Fehlerzustände:
+- Leere Felder: "-" anzeigen
+- Infinite Scroll Ende: "Keine weiteren Termine" Meldung
+
+
+Haupttabelle	ff_termine_week
+1 Datensatz = 1 Event
+initial 10 Events in die Zukunft und 10 Events in die Vergangenheit laden
+Auflistung der Events beginnt mit dem ersten Events des aktuellen Tages, sortiert nach ff_termine_week.Timestamp_datum, ff_termine_week.ID
+
+Beim scrollen nach unten anzeige der zukünftigen Events
+Beim scrollen nach oben anzeige der vergangenen Events
+
+Überschrift und User sollen klickbar sein
+Link hinter Überschrift https://www.freizeitevents-franken.de/termine_aktuell_detail.php?ID = ff_termine_week.ID
+Link hinter User https://www.freizeitevents-franken.de/portal/useranzeige.php?ID = ff_termine_week.User_id
+
+
+3 ineinander verschachtelte Blöcke
+- Kalenderwoche = ff_termine_week.Kalenderwoche
+- Tag = ff_termine_week.Datum_lang
+- Event = ff_termine_week.ID
+
+graphischer Aufbau:
+jeder Block beginnt mit einer neuen Zeile
+Felder in den Blöcken so darstellen wie in DB, nicht formatieren
+
+
+
+
+DB-Schema ff_termine_week
+ID					INT				PrimaryKey
+User_id				INT			Block Kalenderwoche:
+zarte hellgraue Linie über den ganzen Bildschirm
+
+Block Tag:
+ff_termine_week.Datum_lang, schwarz, fett, linksbündig
+
+Block Event:
+linksbündig Eventlogo
+Textzeilen rechts vom Logo mit kleinem Abstand
+Zeile 1:	ff_termine_week.Überschrift, FEF-Blau, fett, linksbündig
+Zeile 2:	ff_termine_week.Ort, schwarz, normal, linksbündig
+			ff_termine_week.Beginn, schwarz, normal, rechtsbündig
+Zeile 3: 	ff_termine_week.User schwarz, normal, linksbündig
+			ff_termine_week.freiePlaetze schwarz, normal, rechtsbündig	
+Zeile 4: 	leere Zeile als Abstand zum nächsten Events des gleichen Tages, mit zarter hellgrauer Linie nach letztem Termin des Tages
+
+User				varchar(10)
+Timestamp_datum		varchar(15)		UnixTimestamp
+Datum				varchar(20)		2008-03-19 19:15
+Kalenderwoche		INT				
+Datum_lang			varchar(73)		19. March 2008
+Beginn				varchar(10)		19:15	
+Ort					varchar(100)				
+Land				INT				
+Kategorie			varchar(25)				
+Überschrift			varchar(100)				
+Anzahl_teilnehmer	INT				
+Summe_teilnehmer	bigint unsigned	
+Max_Teilnehmer		INT				
+freiePlaetze		varchar(46)
+
+
+
+fef-termine-app
+	Stammverzeichnis	https://freizeitevents-franken.de/test
+	Programmverzeichnis	/fef-termine-app
+	Aufruf der App über index.php - muss im Programmverzeicnis liegen (!!!)
+	Logos				/Logos
+
+Verbindung zur DB und Basissettings in index.php einbauen (unverändert, zwingend)
+	header('Content-Type: text/html; charset=UTF-8');
+
+	/* Einbindung der notwendigen Dateien für DB-Verbindung */
+	include "../../../files/ff_config.php";        /* DB-Verbindung */
+	include '../../portal/oeffne_db.php';          /* öffnet DB */
+	include "../../include/funktion_linker.php";   /* fkt für formatierung */
+	mysql_query("SET lc_time_names = 'de_DE'");
+
+	function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+
+
+
+----------------------------
+
+todo:
+index.php
+get-termine.php
+infinite-scroll.js
+
+Wichtige Änderungen:
+
+DB-Verbindung in index.php (Zeile 95+):
+
+Pflichtgemäße Einbindung von ff_config.php, oeffne_db.php und funktion_linker.php
+SET lc_time_names = 'de_DE' für deutsche Datumsformate
+h() Funktion für HTML-Escaping
+Gleiche DB-Verbindung in API (get-termine.php):
+
+Angepasste relative Pfade für API-Verzeichnis
+Identische Include-Struktur
+Pfadanpassungen:
+
+Berücksichtigt Programmverzeichnis /fef-termine-app
+Logo-URL: https://www.freizeitevents-franken.de/test/Logos
+Die Implementierung folgt nun exakt den Vorgaben aus Zeile 95-103 der Anforderungen.
+

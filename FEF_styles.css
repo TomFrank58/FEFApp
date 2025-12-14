@@ -1,0 +1,291 @@
+/* 
+  FEF_styles.css
+  FEF Terminliste with responsive design
+
+  Änderung zum Test von GIT
+*/
+
+:root {
+    --fef-green: #65DA58; /* FEF-Grün */
+    --fef-blue: #0071C1; /* FEF-Blau */
+    
+    --color-primary: var(--fef-blue);     /* Primärfarbe */
+    --color-text: #000;                 /* Textfarbe */
+    --color-bg: #fff;                   /* Hintergrundfarbe */
+    --color-event-future: #e6f9e3;      /* FEF-Grün sehr hell */
+    --color-event-past: #EEEEEE;        /* Hellgrau für vergangene Termine */
+    --font-weight-normal: 500;            /* Normales Schriftgewicht */
+    --font-weight-bold: 700;              /* Fettgedruckt */
+    --font-size-base: 14px;               /* Basis-Schriftgröße */
+    
+}
+
+/*      Containerstruktur
+HTML (index.php)
+│
+├─ #header-container (75px, sticky)
+│  └─ iframe (Header mit Lauftext)
+│
+├─ #termine-container (Hauptcontainer)
+│  │
+│  ├─ .week-separator (KW 49)
+│  |     |
+│  |     ├─ .day-header (Montag, 25.11.2025)
+│  |     │   |
+│  |     │   ├─ .event-item (grün/grau Flex horizontal)
+│  │     │   |    ├─ .event-logo-container (80px)
+│  │     │   |    │  └─ img oder .event-logo-fallback
+│  │     │   |    └─ .event-text (Flex vertikal)
+│  │     |   │      ├─ .event-line1 (.event-beginn)
+│  │     |   │      ├─ .event-line2 (.event-title)
+│  │     |   │      ├─ .event-line3 (.event-ort)
+│  │     |   │      └─ .event-line4 (.event-user + .event-plaetze)
+│  │     |   │
+│  │     |   ├─ .event-item
+│  │     |   │  └─ ...
+│  │     |
+|  |     ├─ .day-header (Dienstag, 26.11.2025)
+│  │     │   |
+│  |     │   ├─ .event-item ...
+|  │     │   └─ ...
+|  │
+|  ├─ .week-separator (KW 50)
+│  |     ├─ .day-header ...
+│  |     │   |
+│  |
+│  └─ #loading (Ladetext, bei Bedarf angezeigt)
+
+
+Visual Layout:
+┌─────────────────────────────────────────────────────────────────┐
+│                     #header-container (75px)                    │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │            iframe (Header mit Lauftext)                   │  │
+│  └───────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────┐
+│                   #termine-container                            │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ .week-separator (KW 49)                                     ││
+│  │  ┌─────────────────────────────────────────────────────────┐││
+│  │  │ .day-header (Montag, 25.11.2025)                        │││
+│  │  │  ┌─────────────────────────────────────────────────────┐│││
+│  │  │  │ .event-item (grün) - Flex horizontal                ││││
+│  │  │  │ ┌──────────────┬──────────────────────────────────┐ ││││
+│  │  │  │ │   Logo       │  .event-text (Flex vertikal)     │ ││││
+│  │  │  │ │              │                                  │ ││││
+│  │  │  │ │  (80px)      │  ┌───────────────────────────┐   │ ││││
+│  │  │  │ │  [IMG/ABC]   │  │ .event-line1 (Beginn)     │   │ ││││
+│  │  │  │ │              │  │ Beginn: 09:00             │   │ ││││
+│  │  │  │ │              │  ├───────────────────────────┤   │ ││││
+│  │  │  │ │              │  │ .event-line2 (Titel)      │   │ ││││
+│  │  │  │ │              │  │ Titel des Events          │   │ ││││
+│  │  │  │ │              │  ├───────────────────────────┤   │ ││││
+│  │  │  │ │              │  │ .event-line3 (Ort)        │   │ ││││
+│  │  │  │ │              │  │ Ort                       │   │ ││││
+│  │  │  │ │              │  ├───────────────────────────┤   │ ││││
+│  │  │  │ │              │  │ .event-line4 (Flex horiz) │   │ ││││
+│  │  │  │ │              │  │ User        freie Plätze  │   │ ││││
+│  │  │  │ │              │  └───────────────────────────┘   │ ││││
+│  │  │  │ └──────────────┴──────────────────────────────────┘ ││││
+│  │  │  └─────────────────────────────────────────────────────┘│││
+│  │  │  ┌─────────────────────────────────────────────────────┐│││
+│  │  │  │ .event-item (grün) - weiteres Event                 ││││
+│  │  │  │ ┌──────────────┬──────────────────────────────────┐ ││││
+│  │  │  │ │ Logo         │ Text ...                         │ ││││
+│  │  │  │ └──────────────┴──────────────────────────────────┘ ││││
+│  │  │  └─────────────────────────────────────────────────────┘│││
+│  │  └─────────────────────────────────────────────────────────┘││
+│  │  ┌─────────────────────────────────────────────────────────┐││
+│  │  │ .day-header (Dienstag, 26.11.2025)                      │││
+│  │  │  ┌─────────────────────────────────────────────────────┐│││
+│  │  │  │ .event-item (grau) - vergangenes Event              ││││
+│  │  │  │ ┌──────────────┬──────────────────────────────────┐ ││││
+│  │  │  │ │ Logo         │ Text ...                         │ ││││
+│  │  │  │ └──────────────┴──────────────────────────────────┘ ││││
+│  │  │  └─────────────────────────────────────────────────────┘│││
+│  │  └─────────────────────────────────────────────────────────┘││
+│  └─────────────────────────────────────────────────────────────┘│
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ .week-separator (KW 50)                                     ││
+│  │  ┌─────────────────────────────────────────────────────────┐││
+│  │  │ .day-header (...)                                       │││
+│  │  │  ┌─────────────────────────────────────────────────────┐│││
+│  │  │  │ .event-item ...                                     ││││
+│  │  │  └─────────────────────────────────────────────────────┘│││
+│  │  └─────────────────────────────────────────────────────────┘││
+│  └─────────────────────────────────────────────────────────────┘│
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │ #loading (versteckt oder sichtbar)                          ││
+│  │ "Lädt Termine..."                                           ││
+│  └─────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────┘
+
+*/
+
+
+
+
+/* Global Styles, gültig für alle Elemente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;     /* Breite bzw Höhe = Inhalt + Padding + Border, ohne Margin */
+}
+
+
+body {
+    font-family: "Berlin Sans FB", sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    margin: 5px;
+    font-size: var(--font-size-base);				/* Schriftgröße */
+}
+
+/* Header, separate HTML-Datei mit Lauftext */
+#header-container {
+    width: 100%;
+    height: 75px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-bg);
+}
+
+#header-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Terminliste, äusserer Container um die gesamte Terminliste, Positionierung der Kinder */
+#termine-container { position: relative; }
+ 
+
+/* Week and Day Headers, gleicher Hintergrund bei aktuell und Verganhenheit */
+.week-separator {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    text-align: left;
+    margin: 10px 0 2px;
+}
+
+.day-header {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    text-align: left;
+    margin: 2px 0; 
+}
+
+/* .event-item - äusserer Block der Events, jetzt direkt Flex-Container
+- grün = Zukunft, grau = Vergangenheit
+- speziell abgerundete Ecke oben links
+- vertikale Abstände
+- display: flex (horizontal) mit Logo und Text */
+.event-item {
+    display: flex;
+    align-items: stretch;	/* gleiche Höhe für die Kind-Container */
+    margin: 2px 0 4px;
+    line-height: 1.3;                               /* Zeilenabstand innerhalb eines Textelements */
+    background-color: var(--color-event-future);
+    border-radius: 100px 10px 10px / 10px;          /* spezielle abgerundete Ecke oben links */
+    /* border: #000 1px solid; /* Rahmen zum Testen */
+}
+.event-item.past { background-color: var(--color-event-past); }
+
+
+.event-logo-container {
+    width: 80px;
+    /* height: 80px; */                  /* Höhe wird durch flexbox des Elternteils bestimmt */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    /* border: 2px solid red; 	/* Test-Rahmen */
+}
+
+.event-logo-container img {
+    width: 62%;
+    /* height: 50%; */                  /* Höhe wird durch flexbox des Elternteils bestimmt */
+    object-fit: contain;                /* Bildverhältnis beibehalten */
+    border-radius: 8px;
+}
+
+/* Fallback-Container, falls kein Bild vorhanden wird aus erstem Buchstaben der Kategorie ein Ersatzbild erstellt */
+.event-logo-fallback {
+    width: 80px;
+    /* height: 40px; */
+    border-radius: 8px;
+    flex-shrink: 0;
+    background-color: #0071C1;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;          /* 50% der Breite */
+    font-weight: 700;
+}
+
+
+/* Event-Text Container (rechts neben Logo-Container, enthält alle Textinfos) */
+.event-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;	/* Textzeilen vertikal zentriert */
+    gap: 2px;					/* Abstand zwischen Textelementen */
+}
+
+/* Container der einzelnen Event Text Elements */
+.event-line1 { display: block; }        /* Beginn */
+.event-line2 { display: block; }        /* Titel */
+.event-line3 { display: block; }        /* Ort */
+.event-line4 {                          /* User links, Plätze rechts */
+    display: flex;
+    justify-content: space-between;	    
+    align-items: center;                /* User und Plätze vertikal zentriert */    
+}
+
+/* Event Text Elements */
+.event-beginn {
+    font-weight: var(--font-weight-normal);
+    text-align: left;
+}
+
+.event-title {
+    color: var(--color-primary);
+    text-decoration: none;                  /* kein Unterstrich im Link*/
+    font-weight: var(--font-weight-normal);
+}
+
+.event-ort {
+    font-weight: var(--font-weight-normal);
+    text-align: left;
+}
+
+.event-user {
+    color: var(--color-primary);
+    text-decoration: none;                   /* kein Unterstrich im Link*/
+    font-weight: var(--font-weight-normal);
+    text-align: left;
+}
+
+.event-plaetze {
+    font-weight: var(--font-weight-normal);
+    text-align: right;
+    white-space: nowrap;
+    padding-right: 5px;                     /* Abstand zum rechten Rand wegen abgerundeter Ecke */
+}
+
+
+/* Ladetext für JS, Anzeige während des Ladens */
+#loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+

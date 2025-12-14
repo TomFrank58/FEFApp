@@ -1,0 +1,63 @@
+bisherige Struktur
+
+HTML (index.php)
+│
+├─ #header-container (75px, sticky)
+│  └─ iframe (Header mit Lauftext)
+│
+├─ #termine-container (Hauptcontainer)
+│  │
+│  ├─ .week-separator (KW 49)
+│  ├─ .day-header (Montag, 25.11.2025)
+│  │
+│  ├─ .event-item (grün/grau Block)
+│  │  └─ .event-content (Flex horizontal)
+│  │     ├─ .event-logo-container (80px)
+│  │     │  └─ img oder .event-logo-fallback
+│  │     └─ .event-text (Flex vertikal)
+│  │        ├─ .event-line1 (.event-beginn)
+│  │        ├─ .event-line2 (.event-title)
+│  │        ├─ .event-line3 (.event-ort)
+│  │        └─ .event-line4 (.event-user + .event-plaetze)
+│  │
+│  ├─ .event-item
+│  │  └─ ...
+│  │
+│  └─ #loading (Ladetext, bei Bedarf angezeigt)
+
+
+neue Struktur
+
+HTML (index.php)
+│
+├─ #header-container (75px, sticky)
+│  └─ iframe (Header mit Lauftext)
+│
+├─ #termine-container (Hauptcontainer)
+│  │
+│  ├─ .week-separator (KW 49)
+│  |     |
+│  |     ├─ .day-header (Montag, 25.11.2025)
+│  |     │   |
+│  |     │   ├─ event-item (grün/grau Flex horizontal)
+│  │     │   |    ├─ .event-logo-container (80px)
+│  │     │   |    │  └─ img oder .event-logo-fallback
+│  │     │   |    └─ .event-text (Flex vertikal)
+│  │     |   │      ├─ .event-line1 (.event-beginn)
+│  │     |   │      ├─ .event-line2 (.event-title)
+│  │     |   │      ├─ .event-line3 (.event-ort)
+│  │     |   │      └─ .event-line4 (.event-user + .event-plaetze)
+│  │     |   │
+│  │     |   ├─ .event-item
+│  │     |   │  └─ ...
+│  │     |
+|  |     ├─ .day-header (Dienstag, 26.11.2025)
+│  │     │   |
+│  |     │   ├─ event-item ...
+|  │     │   └─ ...
+|  │
+|  ├─ .week-separator (KW 50)
+│  |     ├─ .day-header ...
+│  |     │   |
+|  |
+│  └─ #loading (Ladetext, bei Bedarf angezeigt)

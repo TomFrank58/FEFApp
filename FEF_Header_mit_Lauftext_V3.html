@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#fff;">               <!-- Farbe der Adressleiste in mobilen Browsern --> 
+
+  <title>FEF Header mit Lauftext</title>
+  <style>
+    
+    /* allgem. Kontrollgrößen */
+    
+    :root{
+      --topbar-height: 30px;
+      --icon-height: var(--topbar-height);                        /* Icon-Höhe = Topbar-Höhe */
+
+      --center-font-family: "Berlin Sans FB", sans-serif;         /* Schriftart Seitentitel */
+      --center-font-size: calc(var(--topbar-height) * 0.7);     /* Schriftgröße Seitentitel */
+      --center-font-weight: bold;                                 /* bold = Fettschrift Seitentitel */
+      
+      --ticker-fontsize: calc(var(--center-font-size) * 0.7);    /* Schriftgröße Lauftext */
+      --ticker-font-weight : normal;                               /* bold = Fettschrift Lauftext */
+      --ticker-bg: #ffffff;                                      /* #ffffff; weiß */
+      
+      --fef-green: #65DA58; /* FEF-Grün */
+      --fef-blue: #0071C1; /* FEF-Blau */
+    }
+
+    /* Box-Sizing für alle Elemente, global */
+    /* Breite bzw Höhe = Inhalt + Padding + Border, ohne Margin */
+    html { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: inherit; }
+
+    /* Grundlayout */
+    body{
+      margin: 10px 0px 10px 0px;                      /* Abstand Header oben, rechts, unten, links - 5px Rand kommen aus CSS */
+      font-family: "Berlin Sans FB", sans-serif;
+      background:  #fff;                            /* Hintergrundfarbe weiß */
+      color: #111;                                  /* Textfarbe schwarz */
+    }
+
+    /* Header-Container: Grid-Layout mit 3 Spalten */
+    .topbar{
+      display: grid;
+      grid-template-columns: auto 1fr auto;        /* spaltenbreiten 1fr = flexibel */
+      height: var(--topbar-height);                /* Höhe aus Variable */
+      width: 100%;
+      gap: 10px;                                   /* Abstand zwischen Zeilen & Spalten */      
+      background:  #fff; 
+      /*  border: 1px solid #000; */  /* nur zu Testzwecken */
+    }
+
+    /* Icons links */
+    .icon-left{
+      grid-column: 1;
+      display: flex;                /* Flexbox-Layout-Modell für einfache Ausrichtung */
+      justify-content: start;       /* linksbündig */
+      align-items: center;          /* Vertikale Zentrierung  */
+      gap: 10px;                     /* Abstand zwischen den Icons */
+    }
+    .icon-left img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+      max-height: var(--icon-height);
+    }
+
+    /* Icons rechts */
+    .icon-right{
+      grid-column: 3;
+      display: flex;
+      justify-content: end;         /* rechtsbündig */
+      align-items: center;          /* Vertikale Zentrierung  */
+      gap: 10px;                    /* Abstand zwischen den Icons */
+    }
+    .icon-right img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+      max-height: var(--icon-height); 
+    }
+
+    /* Mittlerer Bereich  */
+    .center {
+      grid-column: 2;                                   /* Zuweisung Mittlere Spalte */
+      display: flex;                                    /* setzt Flexbox für einfachere Ausrichtung */
+      font-family: var(--center-font-family);           /* Schriftart */
+      font-size: var(--center-font-size);               /* Schriftgröße */
+      font-weight: var(--center-font-weight);           /* Fettschrift */
+      color: #000;                                    /* Textfarbe schwarz */
+      
+      justify-content: center;                      /* Horizontale Zentrierung: flex-start; center; flex-end;  */
+      align-items: center;                              /* Vertikale Zentrierung  */
+      height: 100%;                                     /* Höhe für vertikale Zentrierung */
+    }
+
+    /* Ticker / Laufschrift - volle Breite unter Header */
+    .ticker{
+      width: 100%;
+      overflow: hidden;
+      background: var(--ticker-bg);
+      /* border: 1px solid #000; */  /* nur zu Testzwecken */
+    }
+    .ticker-inner{
+      display: inline-block;
+      line-height: 1.5;                      /* erhöhter Zeilenabstand */
+      white-space: nowrap;
+      font-size: var(--ticker-fontsize);
+      color: var(--fef-green);                       
+      text-shadow: 1px 1px 0px var(--fef-blue);     /* leichter Schatten für bessere Lesbarkeit */                
+      
+      animation-name: scroll-left;           /* Name der Animation */
+      animation-duration: 20s;               /* Dauer eines Durchlaufs */
+      animation-timing-function: linear;     /* gleichmäßige Geschwindigkeit */
+      animation-delay: 5s;                   /* Startverzögerung */
+      animation-iteration-count: 3;          /* Anzahl der Durchläufe, infinite = Endlosschleife */
+      animation-direction: normal;           /* Richtung: vorwärts */
+      animation-fill-mode: none;             /* kein Endzustand nach Animation */
+      padding-right: 6px;                    /* Abstand zwischen den Lauftexthälften */
+    }
+    
+    /* Lauftext-Animation: von rechts nach links */
+    @keyframes scroll-left {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+  </style>
+
+  <script> /* Dynamische Titelsetzung im mittleren Bereich */
+    const urlParams = new URLSearchParams(window.location.search);
+    const titel = urlParams.get('titel') || 'dyn. Titel';
+    
+    document.addEventListener('DOMContentLoaded', function() { document.querySelector('.center').textContent = titel; } );
+  </script>
+
+</head>
+
+
+<body>
+  <header class="topbar" role="banner" aria-label="Kopfbereich">
+    <!-- Icon links -->
+    <div class="icon-left" aria-hidden="true">
+      <!-- <img src="logos/Menü.png" alt="Menü" />                 optionales weiteres icon-->
+      <!-- <img src="logos/FEF_Logo_830_512.png" alt="FEF Logo" />    ohne pseudolink  -->
+
+      <a href="Logo.html" onclick="window.open('Logo.html', 'InfoPopup', 'width=400,height=500,scrollbars=yes,resizable=yes'); return false;">
+        <img src="logos/FEF_Logo_830_512.png" alt="FEF Logo" style="cursor: pointer;" />
+      </a> 
+    </div>
+
+    <!-- Mittlerer Bereich -->
+    <div class="center" > Titel der Seite </div>  <!-- Titel wird beim Aufruf übergeben und per JavaScript gesetzt -->
+
+    <!-- Icon rechts -->
+    <div class="icon-right" aria-hidden="true">
+      <!-- <img src="logos/Filter.png" alt="Filter" /> ohne pseudolink -->
+      <!-- <img src="logos/Menü.png" alt="Menü" /> -->
+
+      <b href="Filter.html" onclick="window.open('Filter.html', 'InfoPopup', 'width=400,height=500,scrollbars=yes,resizable=yes'); return false;">
+        <img src="logos/Filter.png" alt="Filter" style="cursor: pointer;" />
+      </b> 
+
+      <c href="Menü.html" onclick="window.open('Menü.html', 'InfoPopup', 'width=400,height=500,scrollbars=yes,resizable=yes'); return false;">
+        <img src="logos/Menü.png" alt="Menü" style="cursor: pointer;" />
+      </c> 
+
+    </div>
+  </header>
+
+  <!-- Laufschrift / Ticker unter Header -->
+  <div class="ticker" role="status" aria-live="polite">
+    <div class="ticker-inner">
+      www.<span style="color: #0071C1;">f</span>reizeit<span style="color: #0071C1;">e</span>vents-<span style="color: #0071C1;">f</span>ranken.de - die plattform für deine freizeit - in ganz franken - in mittel-, unter-, ober- und westfranken (hohenlohe) - privat, regional, nicht-kommerziell, überparteilich, überkonfessionell, kostenlos, werbefrei - von mitgliedern für mitglieder -
+      www.<span style="color: #0071C1;">f</span>reizeit<span style="color: #0071C1;">e</span>vents-<span style="color: #0071C1;">f</span>ranken.de - die plattform für deine freizeit - in ganz franken - in mittel-, unter-, ober- und westfranken (hohenlohe) - privat, regional, nicht-kommerziell, überparteilich, überkonfessionell, kostenlos, werbefrei - von mitgliedern für mitglieder -
+    </div>
+  </div>
+</body>
+</html>
