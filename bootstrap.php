@@ -44,7 +44,9 @@ if (!is_readable($DOCROOT . '/include/funktion_linker.php')) {
 require_once $DOCROOT . '/include/funktion_linker.php';
 
 /* Locale für Datumsnamen */
-mysql_query("SET lc_time_names = 'de_DE'");
+// mysql_query("SET lc_time_names = 'de_DE'");
+
+$pdo->exec("SET lc_time_names = 'de_DE'");
 
 /* Einfaches HTML-Escaping */
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
